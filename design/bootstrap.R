@@ -19,6 +19,7 @@
 #' @param ref_treat Reference treatment for the survival model
 #' @param min_weight A numeric value that defines the minimum weight allowed.
 #'   This value (default 0.0001) will replace weights estimated at 0 in a sample.
+#' @param starting_weights A vector of starting weights (optional)
 #'
 #' @examples
 #' # Unanchored example
@@ -49,14 +50,15 @@
 
 bootstrap_HR <- function(ipd_centered, i, centered_colnames,
                          pseudo_ipd = NULL, model,
-                         min_weight = 0.0001, ref_treat = NULL) {
+                         min_weight = 0.0001, ref_treat = NULL, starting_weights = NULL) {
   # Resamples the centered internal IPD data
   bootstrap_data <- ipd_centered[i, ]
 
   # Estimates weights
   weighted_data <- estimate_weights(
     data = bootstrap_data,
-    centered_colnames = centered_colnames
+    centered_colnames = centered_colnames,
+    starting_weights = starting_weights
   )
 
   ipd_matched <- weighted_data$data

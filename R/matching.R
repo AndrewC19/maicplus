@@ -20,6 +20,7 @@
 #' @param boot_strata a character vector of column names in \code{data} that defines the strata for bootstrapping.
 #'   This ensures that samples are drawn proportionally from each defined stratum. If \code{NULL},
 #'   no stratification during bootstrapping process. By default, it is "ARM"
+#' @param starting_weights A vector of starting weights (null)
 #' @param ... Additional `control` parameters passed to [stats::optim].
 #'
 #' @return a list with the following 4 elements,
@@ -61,6 +62,7 @@ estimate_weights <- function(data,
                              n_boot_iteration = NULL,
                              set_seed_boot = 1234,
                              boot_strata = "ARM",
+                             starting_weights = NULL,
                              ...) {
   # pre check
   ch1 <- is.data.frame(data)
@@ -109,7 +111,7 @@ estimate_weights <- function(data,
   EM <- as.matrix(EM[!ind, , drop = FALSE])
 
   # estimate weights
-  opt1 <- optimise_weights(matrix = EM, par = rep(start_val, ncol(EM)), method = method, ...)
+  opt1 <- optimise_weights(matrix = EM, par = rep(start_val, ncol(EM)), method = method, starting_weights = starting_weights, ...)
   alpha <- opt1$alpha
   wt <- opt1$wt
   wt_rs <- (wt / sum(wt)) * nrow(EM)
@@ -130,7 +132,7 @@ estimate_weights <- function(data,
     } else {
       use_strata <- rep(1, nrow(EM))
     }
-    boot_statistic <- function(d, w) optimise_weights(d[w, ], par = alpha, method = method, ...)$wt[, 1]
+    boot_statistic <- function(d, w) optimise_weights(d[w, ], par = alpha, method = method, starting_weights = starting_weights, ...)$wt[, 1]
     boot_out <- boot::boot(EM, statistic = boot_statistic, R = n_boot_iteration, strata = use_strata)
 
     boot_array <- array(dim = list(nrow(EM), 2, n_boot_iteration))
@@ -174,6 +176,7 @@ estimate_weights <- function(data,
 #' @param matrix Matrix of data to be used for estimating weights
 #' @param par Vector of starting values for the parameters with length equal to the number of columns in `matrix`
 #' @param method Method parameter passed to [stats::optim]
+#' @param starting_weights Vector of starting weights (optional)
 #' @param ... Additional `control` parameters passed to [stats::optim]
 #'
 #' @return List containing estimated `alpha` values and `wt` weights for all rows of matrix
@@ -183,15 +186,22 @@ optimise_weights <- function(matrix,
                              method = "BFGS",
                              maxit = 300,
                              trace = 0,
+                             starting_weights = NULL,
                              ...) {
   if (!all(is.numeric(par) || is.finite(par), length(par) == ncol(matrix))) {
     stop("par must be a numeric vector with finite values of length equal to the number of columns in 'matrix'")
   }
+
+  if (is.null(starting_weights)) { starting_weights <- rep(1, nrow(matrix))}  # When no starting weights are specified, multiply by 1
+
+  print("HERE")
+
   opt1 <- optim(
     par = par,
-    fn = function(alpha, X) sum(exp(X %*% alpha)),
-    gr = function(alpha, X) colSums(sweep(X, 1, exp(X %*% alpha), "*")),
+    fn = function(alpha, X, starting_weights) sum(starting_weights * exp(X %*% alpha)),
+    gr = function(alpha, X, starting_weights) colSums(sweep(X, 1, starting_weights * exp(X %*% alpha), "*")),
     X = matrix,
+    starting_weights = starting_weights,
     method = method,
     control = list(maxit = maxit, trace = trace, ...)
   )
@@ -205,7 +215,7 @@ optimise_weights <- function(matrix,
   list(
     opt = opt1,
     alpha = opt1$par,
-    wt = exp(matrix %*% opt1$par)
+    wt = starting_weights * exp(matrix %*% opt1$par)
   )
 }
 

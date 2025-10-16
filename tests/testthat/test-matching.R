@@ -27,8 +27,9 @@ test_that("calculate_weights_legend works", {
 test_that("optimise_weights works as expected", {
   set.seed(123)
   object <- matrix(c(age_centered = rnorm(20, sd = 2), biomarker_centered = rnorm(20, sd = 1)), nrow = 20)
+  wts <- runif(nrow(object), min = 1, max = 1)
   expect_output(
-    result <- optimise_weights(object, par = c(0, 0), trace = 2),
+    result <- optimise_weights(object, par = c(0, 0), trace = 2, starting_weights = wts),
     "converged"
   )
   expect_equal(result$alpha, c(-0.0770222925868337, 0.0682633331364419))
