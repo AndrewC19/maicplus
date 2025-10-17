@@ -194,8 +194,6 @@ optimise_weights <- function(matrix,
 
   if (is.null(starting_weights)) { starting_weights <- rep(1, nrow(matrix))}  # When no starting weights are specified, multiply by 1
 
-  print("HERE")
-
   opt1 <- optim(
     par = par,
     fn = function(alpha, X, starting_weights) sum(starting_weights * exp(X %*% alpha)),
