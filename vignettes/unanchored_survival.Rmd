@@ -18,7 +18,7 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE)
 
 ```{r}
 # install.packages("maicplus")
-library(maicplus)
+library(maicplusadapted)
 ```
 
 Additional R packages for this vignette:

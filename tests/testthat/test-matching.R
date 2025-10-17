@@ -27,7 +27,7 @@ test_that("calculate_weights_legend works", {
 test_that("optimise_weights works as expected", {
   set.seed(123)
   object <- matrix(c(age_centered = rnorm(20, sd = 2), biomarker_centered = rnorm(20, sd = 1)), nrow = 20)
-  wts <- runif(nrow(object), min = 1, max = 1)
+  wts <- runif(nrow(object), min = 2, max = 2)
   expect_output(
     result <- optimise_weights(object, par = c(0, 0), trace = 2, starting_weights = wts),
     "converged"
@@ -73,9 +73,10 @@ test_that("estimate_weights works as expected", {
   load(system.file("extdata", "ipd.rda", package = "maicplus", mustWork = TRUE))
   load(system.file("extdata", "agd.rda", package = "maicplus", mustWork = TRUE))
   ipd_centered <- center_ipd(ipd = ipd, agd = agd)
+  ipd_centered$starting_weight <- 1
   centered_colnames <- paste0(c("AGE", "AGE_SQUARED", "SEX_MALE", "ECOG0", "SMOKE", "N_PR_THER_MEDIAN"), "_CENTERED")
   expect_output(
-    result <- estimate_weights(data = ipd_centered, centered_colnames = centered_colnames, trace = 2),
+    result <- estimate_weights(data = ipd_centered, centered_colnames = centered_colnames, starting_weight = ipd_centered$starting_weight, trace = 2),
     "converged"
   )
 

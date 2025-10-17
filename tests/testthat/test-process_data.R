@@ -1,5 +1,5 @@
 test_that("process_agd works", {
-  raw_agd <- maicplus::agd
+  raw_agd <- maicplusadapted::agd
   result <- process_agd(raw_agd)
   expected <- data.frame(
     STUDY = "Study_XXXX",
@@ -24,7 +24,7 @@ test_that("process_agd works", {
 })
 
 test_that("dummize_ipd works as expected", {
-  dat <- maicplus::adsl_twt
+  dat <- maicplusadapted::adsl_twt
   result <- dummize_ipd(dat, dummize_cols = c("SEX"), dummize_ref_level = c("Male"))
   checkmate::expect_data_frame(result, nrow = 1000, ncol = 9)
   expect_equal(
@@ -43,7 +43,7 @@ test_that("dummize_ipd works as expected", {
 })
 
 test_that("complete_agd works as expected", {
-  dat <- maicplus::agd[, -c(5, 7, 8)]
+  dat <- maicplusadapted::agd[, -c(5, 7, 8)]
   dat[, "N"] <- c(NA, 200, 100)
   dat[, "AGE_MEAN"] <- c(NA, 50, 60)
   dat[, "AGE_SD"] <- c(NA, 6, 7)

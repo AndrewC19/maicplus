@@ -258,7 +258,7 @@ kmplot <- function(weights_object,
 #' \code{kmdat}
 #'
 #' @param kmdat a `data.frame`, must consist `treatment`, `time` (unit in days), `n.risk`, `censor`, `surv`, similar to
-#'   an output from \code{maicplus:::survfit_makeup}
+#'   an output from \code{maicplusadapted:::survfit_makeup}
 #' @param endpoint_name a string, name of time to event endpoint, to be show in the last line of title
 #' @param time_scale a string, time unit of median survival time, taking a value of 'years', 'months', 'weeks' or 'days'
 #' @param time_grid a numeric vector in the unit of \code{time_scale}, risk set table and x axis of the km plot will be

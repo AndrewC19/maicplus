@@ -63,7 +63,7 @@ for hazard ratio, odds ratio, and risk ratio.
 Treatment effects and standard errors should be in natural scale
 for risk difference and mean difference.
 }
-\section{Methods (by generic)}{
+\section{Functions}{
 \itemize{
 \item \code{print(maicplus_bucher)}: Print method for \code{maicplus_bucher} objects
 

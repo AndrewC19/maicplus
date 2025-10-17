@@ -1,7 +1,7 @@
 
 # R packages
 library(maicChecks)
-library(maicplus)
+library(maicplusadapted)
 library(dplyr)
 library(limSolve) # downloaded tar.gz because it was archived https://cran.r-project.org/web/packages/limSolve/index.html
 library(stringr)

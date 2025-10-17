@@ -45,7 +45,7 @@ In case of ties when calculating median,
 we return the mean of the two numbers. For more details,
 see \code{ties} parameter in \link[matrixStats:weightedMedian]{matrixStats::weightedMedian}.
 }
-\section{Methods (by generic)}{
+\section{Functions}{
 \itemize{
 \item \code{print(maicplus_check_weights)}: Print method for check_weights objects
 

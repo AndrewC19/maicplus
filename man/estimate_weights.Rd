@@ -13,6 +13,7 @@ estimate_weights(
   n_boot_iteration = NULL,
   set_seed_boot = 1234,
   boot_strata = "ARM",
+  starting_weights = NULL,
   ...
 )
 
@@ -46,6 +47,8 @@ procedure will not be triggered, and hence the element \code{"boot"} of output l
 \item{boot_strata}{a character vector of column names in \code{data} that defines the strata for bootstrapping.
 This ensures that samples are drawn proportionally from each defined stratum. If \code{NULL},
 no stratification during bootstrapping process. By default, it is "ARM"}
+
+\item{starting_weights}{A vector of starting weights (null)}
 
 \item{...}{Additional \code{control} parameters passed to \link[stats:optim]{stats::optim}.}
 
@@ -94,7 +97,7 @@ original sample size). There are two options of plotting: base R plot and \code{
 for base R plot is to plot unscaled and scaled separately. The default
 for \code{ggplot} is to plot unscaled and scaled weights on a same plot.
 }
-\section{Methods (by generic)}{
+\section{Functions}{
 \itemize{
 \item \code{plot(maicplus_estimate_weights)}: Plot method for estimate_weights objects
 

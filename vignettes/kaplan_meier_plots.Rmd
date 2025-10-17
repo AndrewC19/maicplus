@@ -22,7 +22,7 @@ knitr::opts_chunk$set(
 
 ```{r}
 # install.packages("maicplus")
-library(maicplus)
+library(maicplusadapted)
 ```
 
 Additional suggested packages for this vignette:

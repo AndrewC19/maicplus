@@ -13,7 +13,7 @@
 ###### install required packages
 devtools::install_github("Numerus-Ltd/polyMAIC")
 library(polyMAIC)
-if(!require(maicplus)) {install.packages("maicplus"); library(maicplus)}
+if(!require(maicplus)) {install.packages("maicplus"); library(maicplusadapted)}
 if(!require(survminer)) {install.packages("survminer"); library(survminer)}
 if(!require(survival)) {install.packages("survival"); library(survival)}
 if(!require(dplyr)) {install.packages("dplyr"); library(dplyr)}

@@ -1,7 +1,7 @@
 # setwd("~/GitHub/maicplus")
 source("design/explore_normalization/normalize_weights.R")
 
-library(maicplus)
+library(maicplusadapted)
 library(dplyr)
 
 data(centered_ipd_sat)

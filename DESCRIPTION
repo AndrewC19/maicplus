@@ -1,5 +1,5 @@
 Title: Matching Adjusted Indirect Comparison
-Package: maicplus
+Package: maicplusadapted
 Version: 0.1.2.9000
 Authors@R: c(
    person(
@@ -75,5 +75,5 @@ Encoding: UTF-8
 Language: en-US
 LazyData: true
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
+RoxygenNote: 7.3.3
 Config/testthat/edition: 3

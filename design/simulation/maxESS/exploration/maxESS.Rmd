@@ -10,7 +10,7 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE)
 
 ```{r}
 library(maicChecks)
-library(maicplus)
+library(maicplusadapted)
 library(dplyr)
 
 library(limSolve)
